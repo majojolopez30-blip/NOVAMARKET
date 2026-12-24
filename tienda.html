@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVAMARKET | Tienda</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f2f5fa;color:#17243a}
+header{background:#102b55;color:white;padding:22px;text-align:center}
+header h1{margin:0}
+main{max-width:1100px;margin:auto;padding:18px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card{background:white;border-radius:12px;padding:15px;box-shadow:0 2px 9px #0001}
+.card img{width:100%;height:150px;object-fit:contain;background:#f4f6f9;border-radius:8px}
+button{border:0;border-radius:8px;padding:11px;background:#1558a6;color:white;cursor:pointer;margin:5px 0}
+input,select{padding:11px;width:100%;margin:6px 0;border:1px solid #ccd3df;border-radius:7px}
+.cart{background:white;padding:18px;border-radius:12px;margin-top:22px}
+.price{font-weight:bold;color:#087b47;font-size:19px}
+</style>
+</head>
+<body>
+<header>
+<h1>🛍️ NOVAMARKET</h1>
+<p>Compra · Disfruta · Ahorra</p>
+</header>
+
+<main>
+<h2>¡Bienvenido a nuestra tienda!</h2>
+<p>Encuentra tus productos favoritos.</p>
+
+<input id="search" placeholder="🔎 Buscar productos..." oninput="render()">
+<div class="products" id="catalog"></div>
+
+<div class="cart">
+<h2>🛒 Tu carrito</h2>
+<div id="cartItems">Tu carrito está vacío.</div>
+<h3 id="total">Total: $0</h3>
+
+<h3>📍 Datos para tu pedido</h3>
+<input id="customer" placeholder="Nombre completo">
+<input id="phone" placeholder="Número de celular">
+<input id="address" placeholder="Dirección de entrega">
+
+<h3>💳 Forma de pago</h3>
+<select id="payment">
+<option value="Contra entrega">💵 Pago contra entrega</option>
+<option value="En línea (pendiente de configurar)">💳 Pago en línea</option>
+</select>
+<p style="font-size:13px;color:#68758a">
+El pago en línea estará disponible cuando NOVAMARKET conecte una pasarela de pagos.
+</p>
+<button onclick="checkout()">Confirmar pedido</button>
+</div>
+</main>
+
+<script>
+const get=(k)=>JSON.parse(localStorage.getItem("nova_"+k)||"[]");
+const save=(k,v)=>localStorage.setItem("nova_"+k,JSON.stringify(v));
+let cart=[];
+
+function money(n){return "$"+Number(n||0).toLocaleString("es-CO")}
+
+function render(){
+let products=get("products");
+let q=document.getElementById("search").value.toLowerCase();
+let filtered=products.filter(p=>p.name.toLowerCase().includes(q));
+document.getElementById("catalog").innerHTML=filtered.map(p=>`
+<div class="card">
+${p.photo?`<img src="${p.photo}" alt="${p.name}">`:`<div style="height:150px;display:grid;place-items:center;font-size:55px">🛍️</div>`}
+<h3>${p.name}</h3>
+<p>${p.category}</p>
+<p class="price">${money(p.price)}</p>
+<p>Disponibles: ${p.stock}</p>
+<button onclick="addToCart(${p.id})">Agregar al carrito</button>
+</div>`).join("")||"<p>No hay productos disponibles.</p>";
+renderCart();
+}
+
+function addToCart(id){
+let p=get("products").find(x=>x.id===id);
+if(!p||p.stock<=0)return alert("Producto agotado.");
+let item=cart.find(x=>x.id===id);
+if(item){
+if(item.qty>=p.stock)return alert("No hay más unidades disponibles.");
+item.qty++;
+}else cart.push({id:p.id,name:p.name,price:p.price,qty:1});
+renderCart();
+}
+
+function removeItem(id){
+cart=cart.filter(x=>x.id!==id);
+renderCart();
+}
+
+function renderCart(){
+document.getElementById("cartItems").innerHTML=cart.length?
+cart.map(i=>`<p>${i.name} × ${i.qty} — ${money(i.price*i.qty)}
+<button onclick="removeItem(${i.id})">Quitar</button></p>`).join("")
+:"Tu carrito está vacío.";
+document.getElementById("total").textContent="Total: "+money(cart.reduce((s,i)=>s+i.price*i.qty,0));
+}
+
+function checkout(){
+if(!cart.length)return alert("Agrega productos al carrito.");
+let customer=document.getElementById("customer").value.trim();
+let phone=document.getElementById("phone").value.trim();
+let address=document.getElementById("address").value.trim();
+if(!customer||!phone||!address)return alert("Completa tus datos de entrega.");
+
+let products=get("products");
+for(let item of cart){
+let p=products.find(x=>x.id===item.id);
+if(!p||p.stock<item.qty)return alert("No hay suficiente inventario de "+item.name);
+}
+
+for(let item of cart){
+let p=products.find(x=>x.id===item.id);
+p.stock-=item.qty;
+}
+save("products",products);
+
+let orders=get("orders");
+orders.push({
+id:Date.now(),
+customer,phone,address,
+items:cart,
+total:cart.reduce((s,i)=>s+i.price*i.qty,0),
+payment:document.getElementById("payment").value,
+date:new Date().toLocaleString("es-CO")
+});
+save("orders",orders);
+
+alert("¡Tu pedido fue registrado en NOVAMARKET! 🎉");
+cart=[];
+document.getElementById("customer").value="";
+document.getElementById("phone").value="";
+document.getElementById("address").value="";
+render();
+}
+render();
+</script>
+</body>
+</html>
