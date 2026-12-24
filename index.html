@@ -2,253 +2,165 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NOVAMARKET | Administración</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f2f5fa;color:#192b48}
-header{background:#102d59;color:white;padding:20px 25px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
-.brand{font-size:27px;font-weight:900}
-.brand span{color:#ffcf45}
-header small{color:#dce8fa}
-nav{background:#17477f;display:flex;gap:7px;padding:12px;flex-wrap:wrap}
-nav button{background:transparent;color:white;padding:11px;border:0;border-radius:8px;cursor:pointer}
-nav button.active,nav button:hover{background:#31649d}
-main{max-width:1250px;margin:auto;padding:22px}
-h2{color:#17477f}
-.page{display:none}
-.page.active{display:block}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
-.card,.panel{background:white;padding:20px;border-radius:14px;box-shadow:0 3px 12px #dfe5ee;margin-bottom:16px}
-.card .emoji{font-size:35px}
-.card h3{margin:10px 0 5px}
-.stat{font-size:25px;font-weight:bold;color:#17477f}
-button{cursor:pointer}
-.action{background:#17477f;color:white;border:0;border-radius:8px;padding:11px 16px;font-weight:bold}
-.action:hover{background:#28629c}
-.danger{background:#bd3545}
-input,select{padding:12px;border:1px solid #ccd5e2;border-radius:8px;width:100%;margin:6px 0 13px;font-size:14px}
-label{font-weight:bold;font-size:13px}
-.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-table{width:100%;border-collapse:collapse;background:white}
-th,td{padding:12px;text-align:left;border-bottom:1px solid #e5eaf1;font-size:14px}
-th{background:#eaf0f8}
-.tablewrap{overflow-x:auto}
-.muted{color:#68778d}
-.pill{background:#e8f1ff;color:#17477f;border-radius:20px;padding:5px 9px;font-size:12px}
-.productgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:13px}
-.product{background:white;border-radius:13px;padding:15px;text-align:center;border:1px solid #e3e9f1}
-.product .photo{font-size:65px;background:#f1f5fa;padding:15px;border-radius:10px}
-.product strong{display:block;margin:10px 0}
-footer{text-align:center;padding:25px;color:#728096}
-.hidden{display:none}
+body{margin:0;font-family:Arial;background:#f1f4f9;color:#18243a}
+header{background:#102b55;color:white;padding:22px}
+header h1{margin:0}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:15px;background:white}
+button{border:0;border-radius:8px;padding:11px 15px;background:#1558a6;color:white;cursor:pointer}
+button:hover{opacity:.85}
+main{padding:20px;max-width:1100px;margin:auto}
+section{display:none;background:white;padding:20px;border-radius:12px;margin-bottom:15px}
+section.active{display:block}
+input,select{padding:11px;margin:6px 0;width:100%;max-width:450px;border:1px solid #ccd3df;border-radius:7px}
+.item{padding:12px;border-bottom:1px solid #ddd}
+.small{font-size:13px;color:#68758a}
 </style>
 </head>
 <body>
 <header>
- <div>
-  <div class="brand">👑 NOVA<span>MARKET</span></div>
-  <small>COMPRA · DISFRUTA · AHORRA</small>
- </div>
- <div>🏢 Panel de administración</div>
+<h1>👑 NOVAMARKET</h1>
+<p>Panel de administración</p>
 </header>
 
-<nav id="menu">
- <button class="active" data-page="inicio">🏠 Inicio</button>
- <button data-page="productos">🛍️ Productos</button>
- <button data-page="clientes">👥 Clientes</button>
- <button data-page="regalos">🎁 Regalos</button>
- <button data-page="prestamos">💳 Préstamos</button>
- <button data-page="caja">🧾 Caja</button>
- <button data-page="inventario">📦 Inventario</button>
- <button data-page="reportes">📊 Reportes</button>
+<nav>
+<button onclick="show('inicio')">🏠 Inicio</button>
+<button onclick="show('productos')">📦 Productos</button>
+<button onclick="show('clientes')">👥 Clientes</button>
+<button onclick="show('regalos')">🎁 Regalos</button>
+<button onclick="show('prestamos')">💰 Préstamos</button>
+<button onclick="show('pedidos')">🛒 Pedidos</button>
+<button onclick="show('inventario')">📋 Inventario</button>
+<button onclick="show('reportes')">📊 Reportes</button>
 </nav>
 
 <main>
-<section class="page active" id="inicio">
- <div class="panel">
-  <h2>¡Bienvenido a NOVAMARKET! 💙</h2>
-  <p>Administra tu empresa desde un solo lugar.</p>
- </div>
- <div class="grid">
-  <div class="card"><div class="emoji">🛍️</div><h3>Productos</h3><div class="stat" id="totalProductos">0</div></div>
-  <div class="card"><div class="emoji">👥</div><h3>Clientes</h3><div class="stat" id="totalClientes">0</div></div>
-  <div class="card"><div class="emoji">💰</div><h3>Ventas</h3><div class="stat" id="totalVentas">$0</div></div>
-  <div class="card"><div class="emoji">💳</div><h3>Préstamos pendientes</h3><div class="stat" id="totalDeudas">$0</div></div>
- </div>
- <div class="panel">
-  <h2>Accesos rápidos</h2>
-  <button class="action" onclick="go('clientes')">Registrar cliente</button>
-  <button class="action" onclick="go('productos')">Agregar producto</button>
-  <button class="action" onclick="go('caja')">Abrir caja</button>
- </div>
+<section id="inicio" class="active">
+<h2>¡Bienvenido a NOVAMARKET!</h2>
+<p>Administra tu supermercado desde aquí.</p>
+<div id="resumen"></div>
 </section>
 
-<section class="page" id="productos">
- <h2>🛍️ Catálogo de productos</h2>
- <div class="panel">
-  <h3>Agregar producto</h3>
-  <div class="formgrid">
-   <div><label>Nombre del producto</label><input id="pNombre" placeholder="Ej. Televisor Samsung"></div>
-   <div><label>Categoría</label><select id="pCategoria"><option>Celulares</option><option>Computadores</option><option>Televisores</option><option>Electrodomésticos</option><option>Audio</option><option>Videojuegos</option><option>Hogar</option><option>Belleza</option><option>Deportes</option><option>Otros</option></select></div>
-   <div><label>Precio (COP)</label><input id="pPrecio" type="number" min="0" placeholder="1500000"></div>
-   <div><label>Existencias</label><input id="pStock" type="number" min="0" placeholder="10"></div>
-  </div>
-  <button class="action" onclick="addProduct()">➕ Guardar producto</button>
- </div>
- <div class="panel"><h3>Productos registrados</h3><div id="productList" class="productgrid"></div></div>
+<section id="productos">
+<h2>📦 Agregar producto</h2>
+<input id="nombre" placeholder="Nombre del producto">
+<select id="categoria">
+<option>Electrodomésticos</option><option>Tecnología</option>
+<option>Mercado</option><option>Hogar</option>
+<option>Ropa</option><option>Juguetes</option>
+<option>Belleza</option><option>Deportes</option>
+</select>
+<input id="precio" type="number" placeholder="Precio en pesos colombianos">
+<input id="stock" type="number" placeholder="Cantidad disponible">
+<input id="foto" placeholder="URL de fotografía (opcional)">
+<button onclick="addProduct()">Guardar producto</button>
+<div id="productList"></div>
 </section>
 
-<section class="page" id="clientes">
- <h2>👥 Administración de clientes</h2>
- <div class="panel">
-  <h3>Registrar nuevo cliente</h3>
-  <div class="formgrid">
-   <div><label>Nombre completo</label><input id="cNombre" placeholder="Nombre del cliente"></div>
-   <div><label>Documento</label><input id="cDoc" placeholder="Documento de identidad"></div>
-   <div><label>Teléfono</label><input id="cTel" placeholder="Teléfono"></div>
-  </div>
-  <button class="action" onclick="addClient()">➕ Registrar cliente</button>
- </div>
- <div class="panel"><h3>Clientes registrados</h3><div class="tablewrap"><table><thead><tr><th>Cliente</th><th>Documento</th><th>Teléfono</th><th>Saldo regalo</th><th>Acción</th></tr></thead><tbody id="clientList"></tbody></table></div></div>
+<section id="clientes">
+<h2>👥 Registrar cliente</h2>
+<input id="clienteNombre" placeholder="Nombre completo">
+<input id="documento" placeholder="Documento">
+<input id="telefono" placeholder="Teléfono">
+<button onclick="addClient()">Registrar cliente</button>
+<div id="clientList"></div>
 </section>
 
-<section class="page" id="regalos">
- <h2>🎁 Dinero de regalo</h2>
- <div class="panel">
-  <p>Asigna dinero de regalo a un cliente. El valor se suma a su saldo disponible.</p>
-  <label>Seleccionar cliente</label><select id="giftClient"></select>
-  <label>Valor del regalo (COP)</label><input id="giftAmount" type="number" min="1" placeholder="50000">
-  <button class="action" onclick="giveGift()">🎁 Entregar regalo</button>
- </div>
- <div class="panel"><h3>Historial de regalos</h3><div class="tablewrap"><table><thead><tr><th>Fecha</th><th>Cliente</th><th>Valor</th></tr></thead><tbody id="giftList"></tbody></table></div></div>
+<section id="regalos">
+<h2>🎁 Dinero de regalo</h2>
+<select id="giftClient"></select>
+<input id="giftAmount" type="number" placeholder="Valor del regalo">
+<button onclick="giveGift()">Asignar regalo</button>
 </section>
 
-<section class="page" id="prestamos">
- <h2>💳 Préstamos a clientes</h2>
- <div class="panel">
-  <h3>Registrar préstamo</h3>
-  <label>Cliente</label><select id="loanClient"></select>
-  <div class="formgrid">
-   <div><label>Valor prestado (COP)</label><input id="loanAmount" type="number" min="1" placeholder="100000"></div>
-   <div><label>Fecha de pago acordada</label><input id="loanDate" type="date"></div>
-  </div>
-  <button class="action" onclick="giveLoan()">💳 Registrar préstamo</button>
- </div>
- <div class="panel">
-  <h3>Registrar abono</h3>
-  <label>Préstamo pendiente</label><select id="payLoan"></select>
-  <label>Valor del abono (COP)</label><input id="payAmount" type="number" min="1" placeholder="20000">
-  <button class="action" onclick="payLoan()">💰 Guardar abono</button>
- </div>
- <div class="panel"><h3>Préstamos registrados</h3><div class="tablewrap"><table><thead><tr><th>Cliente</th><th>Prestado</th><th>Pagado</th><th>Debe</th><th>Fecha límite</th></tr></thead><tbody id="loanList"></tbody></table></div></div>
+<section id="prestamos">
+<h2>💰 Registrar préstamo</h2>
+<select id="loanClient"></select>
+<input id="loanAmount" type="number" placeholder="Valor del préstamo">
+<button onclick="addLoan()">Registrar préstamo</button>
+<div id="loanList"></div>
 </section>
 
-<section class="page" id="caja">
- <h2>🧾 Caja registradora</h2>
- <div class="panel">
-  <label>Cliente</label><select id="saleClient"></select>
-  <label>Producto</label><select id="saleProduct"></select>
-  <label>Cantidad</label><input id="saleQty" type="number" min="1" value="1">
-  <button class="action" onclick="sell()">🛒 Cobrar compra</button>
-  <p class="muted">Las compras se descuentan del saldo de regalo del cliente. No se permite saldo negativo.</p>
- </div>
- <div class="panel"><h3>Ventas realizadas</h3><div class="tablewrap"><table><thead><tr><th>Fecha</th><th>Cliente</th><th>Producto</th><th>Cantidad</th><th>Total</th></tr></thead><tbody id="saleList"></tbody></table></div></div>
+<section id="pedidos">
+<h2>🛒 Pedidos de clientes</h2>
+<div id="orderList"></div>
 </section>
 
-<section class="page" id="inventario">
- <h2>📦 Inventario</h2>
- <div class="panel"><div class="tablewrap"><table><thead><tr><th>Producto</th><th>Código de barras</th><th>Existencias</th><th>Precio</th></tr></thead><tbody id="inventoryList"></tbody></table></div></div>
+<section id="inventario">
+<h2>📋 Inventario</h2>
+<div id="inventoryList"></div>
 </section>
 
-<section class="page" id="reportes">
- <h2>📊 Reportes de NOVAMARKET</h2>
- <div class="grid">
-  <div class="card"><h3>Ventas acumuladas</h3><div class="stat" id="rVentas">$0</div></div>
-  <div class="card"><h3>Dinero regalado</h3><div class="stat" id="rRegalos">$0</div></div>
-  <div class="card"><h3>Deuda pendiente</h3><div class="stat" id="rDeuda">$0</div></div>
-  <div class="card"><h3>Unidades en inventario</h3><div class="stat" id="rStock">0</div></div>
- </div>
- <div class="panel"><button class="action" onclick="exportData()">⬇️ Descargar copia de datos</button></div>
+<section id="reportes">
+<h2>📊 Reportes</h2>
+<div id="reports"></div>
+<button onclick="backup()">Descargar copia de seguridad</button>
 </section>
 </main>
-<footer>👑 NOVAMARKET · Compra · Disfruta · Ahorra</footer>
 
 <script>
-const KEY="novamarket_v1";
-let db=JSON.parse(localStorage.getItem(KEY)||'{"products":[],"clients":[],"gifts":[],"loans":[],"sales":[]}');
-function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
-function money(n){return Number(n||0).toLocaleString("es-CO",{style:"currency",currency:"COP",maximumFractionDigits:0})}
-function date(){return new Date().toLocaleDateString("es-CO")}
-function go(id){
- document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
- document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===id));
- document.getElementById(id).classList.add("active");render();
+const get=(k)=>JSON.parse(localStorage.getItem("nova_"+k)||"[]");
+const save=(k,v)=>localStorage.setItem("nova_"+k,JSON.stringify(v));
+let products=get("products"),clients=get("clients"),orders=get("orders"),loans=get("loans");
+
+function show(id){
+document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+render();
 }
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.page));
+function money(n){return "$"+Number(n||0).toLocaleString("es-CO")}
 function addProduct(){
- let name=pNombre.value.trim(),price=Number(pPrecio.value),stock=Number(pStock.value);
- if(!name||price<=0||stock<0||pPrecio.value===""||pStock.value==="")return alert("Completa correctamente los datos.");
- db.products.push({id:Date.now(),name,category:pCategoria.value,price,stock,barcode:String(Date.now()).slice(-12),emoji:emojiFor(pCategoria.value)});
- pNombre.value="";pPrecio.value="";pStock.value="";save();alert("Producto guardado.");
+let name=document.getElementById("nombre").value.trim();
+let price=Number(document.getElementById("precio").value);
+let stock=Number(document.getElementById("stock").value);
+if(!name||price<=0||stock<0)return alert("Completa nombre, precio y stock.");
+products.push({id:Date.now(),name,category:categoria.value,price,stock,photo:foto.value,barcode:String(Date.now()).slice(-12)});
+save("products",products);nombre.value="";precio.value="";stock.value="";foto.value="";render();alert("Producto guardado.");
 }
-function emojiFor(c){return ({Celulares:"📱",Computadores:"💻",Televisores:"📺",Electrodomésticos:"🧺",Audio:"🎧",Videojuegos:"🎮",Hogar:"🏠",Belleza:"💄",Deportes:"⚽",Otros:"📦"})[c]||"📦"}
 function addClient(){
- let name=cNombre.value.trim(),doc=cDoc.value.trim(),tel=cTel.value.trim();
- if(!name||!doc)return alert("Escribe el nombre y documento.");
- if(db.clients.some(c=>c.doc===doc))return alert("Ese documento ya está registrado.");
- db.clients.push({id:Date.now(),name,doc,tel,balance:0});cNombre.value="";cDoc.value="";cTel.value="";save();alert("Cliente registrado.");
+let name=clienteNombre.value.trim();
+if(!name)return alert("Escribe el nombre.");
+clients.push({id:Date.now(),name,doc:documento.value,phone:telefono.value,gift:0});
+save("clients",clients);clienteNombre.value="";documento.value="";telefono.value="";render();alert("Cliente registrado.");
 }
-function client(id){return db.clients.find(c=>c.id===Number(id))}
+function fillClients(){
+["giftClient","loanClient"].forEach(id=>{
+document.getElementById(id).innerHTML=clients.map(c=>`<option value="${c.id}">${c.name}</option>`).join("");
+});
+}
 function giveGift(){
- let c=client(giftClient.value),a=Number(giftAmount.value);
- if(!c||a<=0)return alert("Selecciona un cliente y un valor válido.");
- c.balance+=a;db.gifts.push({date:date(),client:c.name,amount:a});giftAmount.value="";save();alert("Regalo asignado correctamente.");
+let c=clients.find(x=>x.id==giftClient.value),amount=Number(giftAmount.value);
+if(!c||amount<=0)return alert("Selecciona cliente y valor.");
+c.gift=(c.gift||0)+amount;save("clients",clients);giftAmount.value="";render();alert("Regalo asignado.");
 }
-function giveLoan(){
- let c=client(loanClient.value),a=Number(loanAmount.value),d=loanDate.value;
- if(!c||a<=0||!d)return alert("Completa cliente, valor y fecha.");
- db.loans.push({id:Date.now(),client:c.name,amount:a,paid:0,due:d});loanAmount.value="";loanDate.value="";save();alert("Préstamo registrado.");
+function addLoan(){
+let c=clients.find(x=>x.id==loanClient.value),amount=Number(loanAmount.value);
+if(!c||amount<=0)return alert("Selecciona cliente y valor.");
+loans.push({id:Date.now(),client:c.name,amount,paid:0});
+save("loans",loans);loanAmount.value="";render();alert("Préstamo registrado.");
 }
-function payLoan(){
- let l=db.loans.find(x=>x.id===Number(payLoanSelectValue())),a=Number(payAmount.value);
- if(!l||a<=0||a>l.amount-l.paid)return alert("Verifica el préstamo y el valor del abono.");
- l.paid+=a;payAmount.value="";save();alert("Abono registrado.");
-}
-function payLoanSelectValue(){return document.getElementById("payLoan").value}
-function sell(){
- let c=client(saleClient.value),p=db.products.find(x=>x.id===Number(saleProduct.value)),q=Number(saleQty.value);
- if(!c||!p||q<=0||!Number.isInteger(q))return alert("Selecciona cliente, producto y cantidad válida.");
- if(p.stock<q)return alert("No hay existencias suficientes.");
- let total=p.price*q;
- if(c.balance<total)return alert("El cliente no tiene suficiente saldo de regalo.");
- c.balance-=total;p.stock-=q;db.sales.push({date:date(),client:c.name,product:p.name,qty:q,total});save();alert("¡Venta realizada! Total: "+money(total));
-}
-function options(select,items,placeholder){
- select.innerHTML='<option value="">'+placeholder+'</option>'+items.map(x=>'<option value="'+x.id+'">'+escapeHtml(x.name)+'</option>').join("");
-}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function render(){
- totalProductos.textContent=db.products.length;totalClientes.textContent=db.clients.length;
- totalVentas.textContent=money(db.sales.reduce((s,x)=>s+x.total,0));
- totalDeudas.textContent=money(db.loans.reduce((s,x)=>s+x.amount-x.paid,0));
- rVentas.textContent=totalVentas.textContent;
- rRegalos.textContent=money(db.gifts.reduce((s,x)=>s+x.amount,0));
- rDeuda.textContent=totalDeudas.textContent;
- rStock.textContent=db.products.reduce((s,x)=>s+x.stock,0);
- clientList.innerHTML=db.clients.map(c=>`<tr><td>${escapeHtml(c.name)}</td><td>${escapeHtml(c.doc)}</td><td>${escapeHtml(c.tel)}</td><td>${money(c.balance)}</td><td><span class="pill">Cliente activo</span></td></tr>`).join("")||'<tr><td colspan="5">No hay clientes registrados.</td></tr>';
- options(giftClient,db.clients,"Seleccionar cliente");options(loanClient,db.clients,"Seleccionar cliente");options(saleClient,db.clients,"Seleccionar cliente");
- productList.innerHTML=db.products.map(p=>`<div class="product"><div class="photo">${p.emoji}</div><strong>${escapeHtml(p.name)}</strong><span class="pill">${escapeHtml(p.category)}</span><p>${money(p.price)}</p><small>Código: ${p.barcode}</small><p>Existencias: ${p.stock}</p></div>`).join("")||"<p>Aún no hay productos.</p>";
- options(saleProduct,db.products.map(p=>({id:p.id,name:p.name+" — "+money(p.price)})),"Seleccionar producto");
- payLoan.innerHTML='<option value="">Seleccionar préstamo</option>'+db.loans.filter(l=>l.amount>l.paid).map(l=>`<option value="${l.id}">${escapeHtml(l.client)} — Debe ${money(l.amount-l.paid)}</option>`).join("");
- giftList.innerHTML=db.gifts.map(g=>`<tr><td>${g.date}</td><td>${escapeHtml(g.client)}</td><td>${money(g.amount)}</td></tr>`).join("")||'<tr><td colspan="3">No hay regalos.</td></tr>';
- loanList.innerHTML=db.loans.map(l=>`<tr><td>${escapeHtml(l.client)}</td><td>${money(l.amount)}</td><td>${money(l.paid)}</td><td>${money(l.amount-l.paid)}</td><td>${l.due}</td></tr>`).join("")||'<tr><td colspan="5">No hay préstamos.</td></tr>';
- saleList.innerHTML=db.sales.map(s=>`<tr><td>${s.date}</td><td>${escapeHtml(s.client)}</td><td>${escapeHtml(s.product)}</td><td>${s.qty}</td><td>${money(s.total)}</td></tr>`).join("")||'<tr><td colspan="5">No hay ventas.</td></tr>';
- inventoryList.innerHTML=db.products.map(p=>`<tr><td>${escapeHtml(p.name)}</td><td>${p.barcode}</td><td>${p.stock}</td><td>${money(p.price)}</td></tr>`).join("")||'<tr><td colspan="4">No hay productos.</td></tr>';
+products=get("products");clients=get("clients");orders=get("orders");loans=get("loans");
+fillClients();
+productList.innerHTML=products.map(p=>`<div class="item">📦 ${p.name} — ${money(p.price)} — Stock: ${p.stock} — Código: ${p.barcode}<br><button onclick="deleteProduct(${p.id})">Eliminar</button></div>`).join("")||"No hay productos.";
+clientList.innerHTML=clients.map(c=>`<div class="item">👤 ${c.name} — Regalo disponible: ${money(c.gift)}</div>`).join("")||"No hay clientes.";
+loanList.innerHTML=loans.map(l=>`<div class="item">${l.client}: préstamo ${money(l.amount)} — Abonado: ${money(l.paid)} — Pendiente: ${money(l.amount-l.paid)}</div>`).join("")||"No hay préstamos.";
+orderList.innerHTML=orders.map(o=>`<div class="item">Pedido #${o.id} — ${o.customer} — ${money(o.total)} — ${o.payment}<br>${o.items.map(i=>i.name+" x"+i.qty).join(", ")}</div>`).join("")||"Todavía no hay pedidos.";
+inventoryList.innerHTML=products.map(p=>`<div class="item">${p.name}: ${p.stock} unidades</div>`).join("");
+resumen.innerHTML=`<h3>Productos: ${products.length}</h3><h3>Clientes: ${clients.length}</h3><h3>Pedidos: ${orders.length}</h3>`;
+reports.innerHTML=`<h3>Total de pedidos: ${orders.length}</h3><h3>Valor de pedidos: ${money(orders.reduce((s,o)=>s+o.total,0))}</h3>`;
 }
-function exportData(){
- let blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});
- let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="novamarket-respaldo.json";a.click();URL.revokeObjectURL(a.href);
+function deleteProduct(id){
+if(confirm("¿Eliminar este producto?")){products=products.filter(p=>p.id!==id);save("products",products);render();}
+}
+function backup(){
+let data={products,clients,orders,loans};
+let a=document.createElement("a");
+a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
+a.download="novamarket-respaldo.json";a.click();
 }
 render();
 </script>
