@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVAMARKET</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f3f6fc;color:#172c50}
+header{background:#102d59;color:white;padding:25px;text-align:center}
+header h1{font-size:34px;margin:0}
+header p{color:#ffd34f}
+nav{background:#17477f;padding:15px;display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-weight:bold}
+main{padding:25px;max-width:1100px;margin:auto}
+.welcome{background:white;padding:30px;border-radius:16px;text-align:center}
+h2{color:#17477f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px;margin-top:20px}
+.card{background:white;padding:25px;border-radius:15px;text-align:center;box-shadow:0 3px 12px #dce3ed}
+.card span{font-size:35px}
+button{background:#17477f;color:white;border:0;padding:12px 20px;border-radius:8px;cursor:pointer}
+footer{text-align:center;padding:25px;background:#102d59;color:white;margin-top:40px}
+</style>
+</head>
+<body>
+<header>
+<h1>👑 NOVAMARKET</h1>
+<p>COMPRA · DISFRUTA · AHORRA</p>
+</header>
+<nav>
+<a href="#inicio">Inicio</a>
+<a href="#productos">Productos</a>
+<a href="#clientes">Clientes</a>
+<a href="#regalos">Regalos</a>
+<a href="#prestamos">Préstamos</a>
+<a href="#caja">Caja</a>
+</nav>
+<main>
+<section class="welcome" id="inicio">
+<h2>¡Bienvenido a NOVAMARKET!</h2>
+<p>Tu tienda inteligente, siempre contigo.</p>
+<p>Administra tus productos, clientes y ventas desde un solo lugar.</p>
+</section>
+<h2>Panel principal</h2>
+<div class="grid">
+<div class="card" id="productos"><span>🛍️</span><h3>Productos</h3><p>Catálogo e inventario</p></div>
+<div class="card" id="clientes"><span>👥</span><h3>Clientes</h3><p>Registro de clientes</p></div>
+<div class="card" id="regalos"><span>🎁</span><h3>Dinero de regalo</h3><p>Bonos y saldos</p></div>
+<div class="card" id="prestamos"><span>💳</span><h3>Préstamos</h3><p>Control de préstamos y abonos</p></div>
+<div class="card" id="caja"><span>🧾</span><h3>Caja registradora</h3><p>Ventas y facturación</p></div>
+<div class="card"><span>📊</span><h3>Reportes</h3><p>Resumen del negocio</p></div>
+</div>
+</main>
+<footer>
+<strong>NOVAMARKET</strong>
+<p>Compra · Disfruta · Ahorra</p>
+</footer>
+</body>
+</html>
